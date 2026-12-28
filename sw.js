@@ -1,9 +1,10 @@
-const CACHE_NAME = 'callsign-cache-v1';
+const CACHE_NAME = 'callsign-cache-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './data.json'
+  './data.json',
+  './icon.png'
 ];
 
 self.addEventListener('install', event => {
