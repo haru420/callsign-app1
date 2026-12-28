@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>3レター・コールサイン検索</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 16px; margin: 0; }
+    .meta { font-size: 12px; color: var(--muted); }
+    .search-box {
+      position: relative;
+      display: flex;
+      gap: 8px;
+    }
+    input[type="text"] {
+      width: 100%;
+      font-size: 18px;
+      padding: 12px 40px 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      text-transform: uppercase;
+    }
+    input[type="text"]:focus { border-color: var(--accent); }
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #cbd5e1;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      font-size: 14px;
+      cursor: pointer;
+      display: none;
+    }
+    main {
+      padding: 12px 16px 40px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .count {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .code {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      min-width: 56px;
+    }
+    .info { flex: 1; }
+    .callsign {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .name { font-size: 13px; color: var(--muted); }
+    .note { font-size: 12px; color: #475569; margin-top: 4px; }
+    .copy-btn {
+      background: #eff6ff;
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:active { background: #dbeafe; }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <h1>3レター・コールサイン検索</h1>
+      <span class="meta" id="updatedAt">読込中...</span>
+    </div>
+    <div class="search-box">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="3レター / コールサイン / 会社名"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        autofocus
+      >
+      <button class="clear-btn" id="clearBtn" aria-label="クリア">×</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="count" id="resultCount"></div>
+    <div id="resultList"></div>
+  </main>
+
+  <script>
+    let airlines = [];
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearBtn');
+    const resultList = document.getElementById('resultList');
+    const resultCount = document.getElementById('resultCount');
+    const updatedAt = document.getElementById('updatedAt');
+
+    // オフラインキャッシュ対応の data.json 読み込み
+    async function loadAirlines() {
+      try {
+        const res = await fetch('./data.json', { cache: 'default' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      } catch (err) {
+        if ('caches' in window) {
+          const cached = await caches.match('./data.json');
+          if (cached) return await cached.json();
+        }
+        throw err;
+      }
+    }
+
+    loadAirlines()
+      .then(data => {
+        airlines = data.airlines || [];
+        const offlineNote = navigator.onLine ? '' : '（オフライン）';
+        updatedAt.textContent = (data.updated_at ? `更新: ${data.updated_at}` : '') + offlineNote;
+        render('');
+      })
+      .catch(() => {
+        updatedAt.textContent = 'データ読込エラー';
+        resultList.innerHTML = '<div class="empty">data.json を読み込めませんでした。<br>一度オンラインで開くか、ローカルサーバー/Web上で開いてください。</div>';
+      });
+
+    // 検索＆描画
+    function render(rawQuery) {
+      const q = rawQuery.trim().toUpperCase();
+      clearBtn.style.display = q ? 'block' : 'none';
+
+      // 優先順位付きフィルタリング（3レター完全一致 > 3レター前方一致 > その他部分一致）
+      const scored = [];
+      for (const item of airlines) {
+        const code = (item.code || '').toUpperCase();
+        const callsign = (item.callsign || '').toUpperCase();
+        const name = (item.name || '').toUpperCase();
+        const note = (item.note || '').toUpperCase();
+
+        if (!q) {
+          scored.push({ item, score: 1 });
+          continue;
+        }
+        if (code === q) {
+          scored.push({ item, score: 100 });
+        } else if (code.startsWith(q)) {
+          scored.push({ item, score: 80 });
+        } else if (callsign.startsWith(q)) {
+          scored.push({ item, score: 60 });
+        } else if (code.includes(q) || callsign.includes(q) || name.includes(q) || note.includes(q)) {
+          scored.push({ item, score: 40 });
+        }
+      }
+
+      scored.sort((a, b) => b.score - a.score || a.item.code.localeCompare(b.item.code));
+
+      resultCount.textContent = `${scored.length} 件表示`;
+
+      if (scored.length === 0) {
+        resultList.innerHTML = '<div class="empty">一致する航空会社が見つかりません</div>';
+        return;
+      }
+
+      resultList.innerHTML = scored.map(({ item }) => `
+        <div class="card">
+          <div class="code">${escapeHtml(item.code)}</div>
+          <div class="info">
+            <div class="callsign">${escapeHtml(item.callsign)}</div>
+            <div class="name">${escapeHtml(item.name)}</div>
+            ${item.note ? `<div class="note">${escapeHtml(item.note)}</div>` : ''}
+          </div>
+          <button class="copy-btn" onclick="copyText('${escapeJs(item.callsign)}', this)">コピー</button>
+        </div>
+      `).join('');
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = '完了';
+        setTimeout(() => { btn.textContent = original; }, 1000);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function escapeJs(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    searchInput.addEventListener('input', e => render(e.target.value));
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      render('');
+      searchInput.focus();
+    });
+
+    // Service Worker 登録
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

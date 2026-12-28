@@ -1,0 +1,15 @@
+{
+  "updated_at": "2026-12-28",
+  "airlines": [
+    { "code": "JAL", "callsign": "JAPANAIR", "name": "日本航空", "note": "" },
+    { "code": "ANA", "callsign": "ALL NIPPON", "name": "全日本空輸", "note": "" },
+    { "code": "SKY", "callsign": "SKYMARK", "name": "スカイマーク", "note": "" },
+    { "code": "ADO", "callsign": "AIR DO", "name": "AIRDO", "note": "" },
+    { "code": "SNJ", "callsign": "NEW SKY", "name": "ソラシドエア", "note": "" },
+    { "code": "SFJ", "callsign": "STARFLYER", "name": "スターフライヤー", "note": "" },
+    { "code": "APJ", "callsign": "AIR PEACH", "name": "Peach Aviation", "note": "" },
+    { "code": "JJP", "callsign": "ORANGE LINER", "name": "ジェットスター・ジャパン", "note": "" },
+    { "code": "UAL", "callsign": "UNITED", "name": "ユナイテッド航空", "note": "" },
+    { "code": "DAL", "callsign": "DELTA", "name": "デルタ航空", "note": "" }
+  ]
+}
