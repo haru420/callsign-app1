@@ -2,6 +2,13 @@
   "updated_at": "2026-12-29",
   "airlines": [
     {
+      "code": "CODE",
+      "callsign": "callsign",
+      "name_en": "name_en",
+      "name_ja": "name_jp",
+      "note": "note"
+    },
+    {
       "code": "AAL",
       "callsign": "American",
       "name_en": "American Airlines",
@@ -347,7 +354,7 @@
     {
       "code": "CSS",
       "callsign": "Shunfeng",
-      "name_en": "Shunfeng Airlines",
+      "name_en": "SF Airlines",
       "name_ja": "順豊航空",
       "note": "中国"
     },
@@ -374,7 +381,7 @@
     },
     {
       "code": "CYZ",
-      "callsign": "China Posta",
+      "callsign": "China Post",
       "name_en": "China Postal Airlines",
       "name_ja": "中国郵政航空",
       "note": "中国"
@@ -452,7 +459,7 @@
     {
       "code": "FDA",
       "callsign": "Fuji dream",
-      "name_en": "Fuji Dream Airlins",
+      "name_en": "Fuji Dream Airlines",
       "name_ja": "フジドリームエアラインズ",
       "note": ""
     },
@@ -557,7 +564,7 @@
     {
       "code": "ICV",
       "callsign": "Cargo med",
-      "name_en": "Cargolux Itaria",
+      "name_en": "Cargolux Italia",
       "name_ja": "カーゴルックス・イタリア",
       "note": "イタリア"
     },
@@ -962,7 +969,7 @@
     },
     {
       "code": "VOZ",
-      "callsign": "Velosity",
+      "callsign": "Velocity",
       "name_en": "Virgin Australia",
       "name_ja": "ヴァージン・オーストラリア",
       "note": ""
