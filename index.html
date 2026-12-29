@@ -197,7 +197,9 @@
       for (const item of airlines) {
         const code = (item.code || '').toUpperCase();
         const callsign = (item.callsign || '').toUpperCase();
-        const name = (item.name || '').toUpperCase();
+        const nameEn = (item.name_en || '').toUpperCase();
+        const nameJa = (item.name_ja || '').toUpperCase();
+        const legacyName = (item.name || '').toUpperCase();
         const note = (item.note || '').toUpperCase();
 
         if (!q) {
@@ -210,7 +212,7 @@
           scored.push({ item, score: 80 });
         } else if (callsign.startsWith(q)) {
           scored.push({ item, score: 60 });
-        } else if (code.includes(q) || callsign.includes(q) || name.includes(q) || note.includes(q)) {
+        } else if (code.includes(q) ||callsign.includes(q) ||nameEn.includes(q) ||nameJa.includes(q) ||legacyName.includes(q) ||note.includes(q)) {
           scored.push({ item, score: 40 });
         }
       }
@@ -224,17 +226,23 @@
         return;
       }
 
-      resultList.innerHTML = scored.map(({ item }) => `
-        <div class="card">
-          <div class="code">${escapeHtml(item.code)}</div>
-          <div class="info">
-            <div class="callsign">${escapeHtml(item.callsign)}</div>
-            <div class="name">${escapeHtml(item.name)}</div>
-            ${item.note ? `<div class="note">${escapeHtml(item.note)}</div>` : ''}
+      resultList.innerHTML = scored.map(({ item }) => {
+        const displayJa = item.name_ja || item.name || '';
+        const displayEn = item.name_en || '';
+        const companyLine = [displayJa, displayEn].filter(Boolean).join(' / ');
+
+        return `
+          <div class="card">
+            <div class="code">${escapeHtml(item.code)}</div>
+            <div class="info">
+              <div class="callsign">${escapeHtml(item.callsign)}</div>
+              <div class="name">${escapeHtml(companyLine)}</div>
+              ${item.note ? `<div class="note">${escapeHtml(item.note)}</div>` : ''}
+            </div>
+            <button class="copy-btn" onclick="copyText('${escapeJs(item.callsign)}', this)">コピー</button>
           </div>
-          <button class="copy-btn" onclick="copyText('${escapeJs(item.callsign)}', this)">コピー</button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function copyText(text, btn) {
