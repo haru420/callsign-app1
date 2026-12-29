@@ -1,4 +1,4 @@
-const CACHE_NAME = 'callsign-cache-v2';
+const CACHE_NAME = 'callsign-cache-v3';
 const ASSETS = [
   './',
   './index.html',
