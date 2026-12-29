@@ -1,15 +1,999 @@
 {
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "airlines": [
-    { "code": "JAL", "callsign": "JAPANAIR", "name": "日本航空", "note": "" },
-    { "code": "ANA", "callsign": "ALL NIPPON", "name": "全日本空輸", "note": "" },
-    { "code": "SKY", "callsign": "SKYMARK", "name": "スカイマーク", "note": "" },
-    { "code": "ADO", "callsign": "AIR DO", "name": "AIRDO", "note": "" },
-    { "code": "SNJ", "callsign": "NEW SKY", "name": "ソラシドエア", "note": "" },
-    { "code": "SFJ", "callsign": "STARFLYER", "name": "スターフライヤー", "note": "" },
-    { "code": "APJ", "callsign": "AIR PEACH", "name": "Peach Aviation", "note": "" },
-    { "code": "JJP", "callsign": "ORANGE LINER", "name": "ジェットスター・ジャパン", "note": "" },
-    { "code": "UAL", "callsign": "UNITED", "name": "ユナイテッド航空", "note": "" },
-    { "code": "DAL", "callsign": "DELTA", "name": "デルタ航空", "note": "" }
+    {
+      "code": "AAL",
+      "callsign": "American",
+      "name_en": "American Airlines",
+      "name_ja": "アメリカン航空",
+      "note": ""
+    },
+    {
+      "code": "ABL",
+      "callsign": "Air Busan",
+      "name_en": "Air Busan",
+      "name_ja": "エアプサン",
+      "note": ""
+    },
+    {
+      "code": "ACA",
+      "callsign": "Air Canada",
+      "name_en": "Air Canada",
+      "name_ja": "エアカナダ",
+      "note": ""
+    },
+    {
+      "code": "ADO",
+      "callsign": "Airdo",
+      "name_en": "Airdo",
+      "name_ja": "エアドゥ",
+      "note": ""
+    },
+    {
+      "code": "AFL",
+      "callsign": "Aeroflot",
+      "name_en": "Aeroflot",
+      "name_ja": "アエロフロート・ロシア航空",
+      "note": "ロシア"
+    },
+    {
+      "code": "AFR",
+      "callsign": "Airfrans",
+      "name_en": "Air France",
+      "name_ja": "エールフランス航空",
+      "note": ""
+    },
+    {
+      "code": "AHK",
+      "callsign": "Air Hong Kong",
+      "name_en": "Air Hong Kong",
+      "name_ja": "香港華民航空",
+      "note": "香港"
+    },
+    {
+      "code": "AHX",
+      "callsign": "Amakusa air",
+      "name_en": "Amakusa airlines",
+      "name_ja": "天草エアライン",
+      "note": ""
+    },
+    {
+      "code": "AIC",
+      "callsign": "Air India",
+      "name_en": "Air India",
+      "name_ja": "エアインディア",
+      "note": ""
+    },
+    {
+      "code": "AIH",
+      "callsign": "Quantum Sky",
+      "name_en": "Air Zeta",
+      "name_ja": "エアゼータ（旧エアインチョン）",
+      "note": "韓国"
+    },
+    {
+      "code": "AIZ",
+      "callsign": "Arkia",
+      "name_en": "Arkia Israeli Airlines",
+      "name_ja": "アルキアイスラエル航空",
+      "note": "イスラエル"
+    },
+    {
+      "code": "AJX",
+      "callsign": "Airjapan",
+      "name_en": "Airjapan",
+      "name_ja": "エアージャパン",
+      "note": ""
+    },
+    {
+      "code": "AKX",
+      "callsign": "Alfa wing",
+      "name_en": "ANA Wings",
+      "name_ja": "ANAウィングス",
+      "note": ""
+    },
+    {
+      "code": "ALK",
+      "callsign": "Srilankan",
+      "name_en": "SriLankan Airlines",
+      "name_ja": "スリランカ航空",
+      "note": "スリランカ"
+    },
+    {
+      "code": "AMU",
+      "callsign": "Air Macau",
+      "name_en": "Air Macau",
+      "name_ja": "マカオ航空",
+      "note": "マカオ"
+    },
+    {
+      "code": "AMX",
+      "callsign": "Aeromexico",
+      "name_en": "Aero mexico",
+      "name_ja": "エアロメヒコ航空",
+      "note": "メキシコ"
+    },
+    {
+      "code": "ANA",
+      "callsign": "All nippon",
+      "name_en": "All nippon airways",
+      "name_ja": "全日本空輸",
+      "note": ""
+    },
+    {
+      "code": "ANG",
+      "callsign": "Niugini",
+      "name_en": "Air Niugini",
+      "name_ja": "ニューギニア航空",
+      "note": "パプアニューギニア"
+    },
+    {
+      "code": "ANZ",
+      "callsign": "New Zealand",
+      "name_en": "Air New Zealand",
+      "name_ja": "ニュージーランド航空",
+      "note": ""
+    },
+    {
+      "code": "APG",
+      "callsign": "Cool Red",
+      "name_en": "AirAsia Philippines",
+      "name_ja": "フィリピンエアアジア",
+      "note": "フィリピン"
+    },
+    {
+      "code": "APJ",
+      "callsign": "Air peach",
+      "name_en": "Peach aviation",
+      "name_ja": "ピーチアビエーション",
+      "note": ""
+    },
+    {
+      "code": "APZ",
+      "callsign": "Air Premia",
+      "name_en": "Air Premia",
+      "name_ja": "エアプレミア",
+      "note": "韓国"
+    },
+    {
+      "code": "ASA",
+      "callsign": "Alaska",
+      "name_en": "Alaska Airlines",
+      "name_ja": "アラスカ航空",
+      "note": "アメリカ"
+    },
+    {
+      "code": "ASV",
+      "callsign": "Air Seoul",
+      "name_en": "Air Seoul",
+      "name_ja": "エアソウル",
+      "note": ""
+    },
+    {
+      "code": "AUA",
+      "callsign": "Austrian",
+      "name_en": "Austrian",
+      "name_ja": "オーストリア航空",
+      "note": ""
+    },
+    {
+      "code": "AXM",
+      "callsign": "Red Cap",
+      "name_en": "Air Asia",
+      "name_ja": "エアアジアマレーシア",
+      "note": "マレーシア"
+    },
+    {
+      "code": "AZG",
+      "callsign": "Silk west",
+      "name_en": "Silk way west airlines",
+      "name_ja": "シルクウェイウェスト航空",
+      "note": "アゼルバイジャン"
+    },
+    {
+      "code": "BAW",
+      "callsign": "Speedbird",
+      "name_en": "British Airways",
+      "name_ja": "ブリティッシュエアウェイズ",
+      "note": "イギリス"
+    },
+    {
+      "code": "BBC",
+      "callsign": "Bangladesh",
+      "name_en": "Biman Bangladesh airlines",
+      "name_ja": "ビーマンバングラデシュ航空",
+      "note": "バングラデシュ"
+    },
+    {
+      "code": "BOX",
+      "callsign": "German Cargo",
+      "name_en": "AeroLogic",
+      "name_ja": "アエロロジック",
+      "note": "ドイツ"
+    },
+    {
+      "code": "BYD",
+      "callsign": "Beond",
+      "name_en": "Beond",
+      "name_ja": "ビヨンド",
+      "note": "モルディブ"
+    },
+    {
+      "code": "CAL",
+      "callsign": "Dynasty",
+      "name_en": "China Airlines",
+      "name_ja": "中華航空",
+      "note": "台湾"
+    },
+    {
+      "code": "CAO",
+      "callsign": "Airchina Freight",
+      "name_en": "Air China Cargo",
+      "name_ja": "中国国際貨運航空",
+      "note": "中国"
+    },
+    {
+      "code": "CBJ",
+      "callsign": "Capital jet",
+      "name_en": "Beijing capital airlines",
+      "name_ja": "北京首都航空",
+      "note": "中国"
+    },
+    {
+      "code": "CCA",
+      "callsign": "Air China",
+      "name_en": "Air China",
+      "name_ja": "中国国際航空",
+      "note": "中国"
+    },
+    {
+      "code": "CDG",
+      "callsign": "Shandong",
+      "name_en": "Shandong Airlines",
+      "name_ja": "山東航空",
+      "note": "中国"
+    },
+    {
+      "code": "CEB",
+      "callsign": "Cebu Air",
+      "name_en": "cebu pacific",
+      "name_ja": "セブパシフィック航空",
+      "note": "フィリピン"
+    },
+    {
+      "code": "CES",
+      "callsign": "China Eastern",
+      "name_en": "China Eastern Airlines",
+      "name_ja": "中国東方航空",
+      "note": "中国"
+    },
+    {
+      "code": "CHH",
+      "callsign": "Hainan",
+      "name_en": "Hainan Airlines",
+      "name_ja": "海南航空",
+      "note": "中国"
+    },
+    {
+      "code": "CJT",
+      "callsign": "Cargojet",
+      "name_en": "Cargojet Airways",
+      "name_ja": "カーゴジェットエアウェイズ",
+      "note": "カナダ"
+    },
+    {
+      "code": "CKK",
+      "callsign": "Cargo King",
+      "name_en": "China Cargo Airlines",
+      "name_ja": "中国貨運航空",
+      "note": "中国"
+    },
+    {
+      "code": "CKS",
+      "callsign": "Connie",
+      "name_en": "Kalitta Air",
+      "name_ja": "カリッタエア",
+      "note": "アメリカ"
+    },
+    {
+      "code": "CLX",
+      "callsign": "Cargolux",
+      "name_en": "Cargolux Airlines International",
+      "name_ja": "カーゴルックス航空",
+      "note": "ルクセンブルク"
+    },
+    {
+      "code": "CPA",
+      "callsign": "Cathay",
+      "name_en": "Cathay Pacific Airways",
+      "name_ja": "キャセイパシフィック航空",
+      "note": "香港"
+    },
+    {
+      "code": "CQH",
+      "callsign": "Air Spring",
+      "name_en": "Spring Airlines",
+      "name_ja": "春秋航空",
+      "note": "中国"
+    },
+    {
+      "code": "CRK",
+      "callsign": "Bauhinia",
+      "name_en": "Hong Kong Airlines",
+      "name_ja": "香港航空",
+      "note": "香港"
+    },
+    {
+      "code": "CSC",
+      "callsign": "Sichuan",
+      "name_en": "Sichuan Airlines",
+      "name_ja": "四川航空",
+      "note": "中国"
+    },
+    {
+      "code": "CSH",
+      "callsign": "Shanghai Air",
+      "name_en": "Shanghai Airlines",
+      "name_ja": "上海航空",
+      "note": "中国"
+    },
+    {
+      "code": "CSN",
+      "callsign": "China Southern",
+      "name_en": "China Southern Airlines",
+      "name_ja": "中国南方航空",
+      "note": "中国"
+    },
+    {
+      "code": "CSS",
+      "callsign": "Shunfeng",
+      "name_en": "Shunfeng Airlines",
+      "name_ja": "順豊航空",
+      "note": "中国"
+    },
+    {
+      "code": "CSZ",
+      "callsign": "Shenzhen Air",
+      "name_en": "Shenzhen Airlines",
+      "name_ja": "深圳航空（しんせん）",
+      "note": "中国"
+    },
+    {
+      "code": "CUA",
+      "callsign": "Lianhang",
+      "name_en": "China united airlines",
+      "name_ja": "中国聯合航空（れんごう）",
+      "note": "中国"
+    },
+    {
+      "code": "CXA",
+      "callsign": "Xiamen Air",
+      "name_en": "Xiamen Airlines",
+      "name_ja": "厦門航空（あもい）",
+      "note": "中国"
+    },
+    {
+      "code": "CYZ",
+      "callsign": "China Posta",
+      "name_en": "China Postal Airlines",
+      "name_ja": "中国郵政航空",
+      "note": "中国"
+    },
+    {
+      "code": "DAL",
+      "callsign": "Delta",
+      "name_en": "Delta Airlines",
+      "name_ja": "デルタ航空",
+      "note": "アメリカ"
+    },
+    {
+      "code": "DHK",
+      "callsign": "World express",
+      "name_en": "DHL Air UK",
+      "name_ja": "DHLエアUK",
+      "note": "イギリス"
+    },
+    {
+      "code": "DKH",
+      "callsign": "Air Juneyao",
+      "name_en": "Juneyao Airlines",
+      "name_ja": "吉祥航空",
+      "note": "中国"
+    },
+    {
+      "code": "DLH",
+      "callsign": "Lufthansa",
+      "name_en": "Lufthansa",
+      "name_ja": "ルフトハンザドイツ航空",
+      "note": "ドイツ"
+    },
+    {
+      "code": "ELY",
+      "callsign": "El Al",
+      "name_en": "EL AL",
+      "name_ja": "エルアルイスラエル航空",
+      "note": "イスラエル"
+    },
+    {
+      "code": "EOK",
+      "callsign": "Aerohanguk",
+      "name_en": "Aero K Airlines",
+      "name_ja": "エアロK",
+      "note": "韓国"
+    },
+    {
+      "code": "ESR",
+      "callsign": "Eastarjet",
+      "name_en": "Eastar Jet",
+      "name_ja": "イースター航空",
+      "note": "韓国"
+    },
+    {
+      "code": "ETD",
+      "callsign": "Etihad",
+      "name_en": "Etihad",
+      "name_ja": "エティハド航空",
+      "note": "UAE"
+    },
+    {
+      "code": "EVA",
+      "callsign": "Eva",
+      "name_en": "EVA Airways",
+      "name_ja": "エバー航空",
+      "note": "台湾"
+    },
+    {
+      "code": "ETH",
+      "callsign": "Ethiopian",
+      "name_en": "Ethiopian Airlines",
+      "name_ja": "エチオピア航空",
+      "note": "エチオピア"
+    },
+    {
+      "code": "FDA",
+      "callsign": "Fuji dream",
+      "name_en": "Fuji Dream Airlins",
+      "name_ja": "フジドリームエアラインズ",
+      "note": ""
+    },
+    {
+      "code": "FDX",
+      "callsign": "Fedex",
+      "name_en": "Fedex",
+      "name_ja": "フェデックスエクスプレス",
+      "note": "アメリカ"
+    },
+    {
+      "code": "FIN",
+      "callsign": "Finnair",
+      "name_en": "Finnair",
+      "name_ja": "フィンエアー",
+      "note": "フィンランド"
+    },
+    {
+      "code": "FJI",
+      "callsign": "Fiji",
+      "name_en": "Fiji Airways",
+      "name_ja": "フィジーエアウェイズ",
+      "note": "フィジー"
+    },
+    {
+      "code": "GCR",
+      "callsign": "Bohai",
+      "name_en": "Tianjin Airlines",
+      "name_ja": "天津航空",
+      "note": "中国"
+    },
+    {
+      "code": "GEC",
+      "callsign": "Lufthansa Cargo",
+      "name_en": "Lufthansa Cargo",
+      "name_ja": "ルフトハンザカーゴ",
+      "note": "ドイツ"
+    },
+    {
+      "code": "GIA",
+      "callsign": "Indonesia",
+      "name_en": "Garuda Indonesia",
+      "name_ja": "ガルーダインドネシア航空",
+      "note": ""
+    },
+    {
+      "code": "GTI",
+      "callsign": "Giant",
+      "name_en": "Atlas Air",
+      "name_ja": "アトラス航空",
+      "note": "アメリカ"
+    },
+    {
+      "code": "HGB",
+      "callsign": "Great Bay",
+      "name_en": "Greater Bay Airlines",
+      "name_ja": "グレーターベイ航空",
+      "note": "香港"
+    },
+    {
+      "code": "HKC",
+      "callsign": "Mascot",
+      "name_en": "Hong kong air cargo",
+      "name_ja": "香港貨運航空",
+      "note": "香港"
+    },
+    {
+      "code": "HKE",
+      "callsign": "Hongkong Shuttle",
+      "name_en": "Hong Kong Express Airways",
+      "name_ja": "香港エクスプレス航空",
+      "note": "香港"
+    },
+    {
+      "code": "HLF",
+      "callsign": "Homeland",
+      "name_en": "Central Airlines",
+      "name_ja": "中州航空",
+      "note": "中国"
+    },
+    {
+      "code": "HVN",
+      "callsign": "Vietnam Airlines",
+      "name_en": "Vietnam Airlines",
+      "name_ja": "ベトナム航空",
+      "note": "ベトナム"
+    },
+    {
+      "code": "IBE",
+      "callsign": "Iberia",
+      "name_en": "Iberia Airlines",
+      "name_ja": "イベリア航空",
+      "note": "スペイン"
+    },
+    {
+      "code": "IBX",
+      "callsign": "Ibex",
+      "name_en": "Ibex airlines",
+      "name_ja": "アイベックスエアラインズ",
+      "note": ""
+    },
+    {
+      "code": "ICV",
+      "callsign": "Cargo med",
+      "name_en": "Cargolux Itaria",
+      "name_ja": "カーゴルックス・イタリア",
+      "note": "イタリア"
+    },
+    {
+      "code": "ITY",
+      "callsign": "Itarrow",
+      "name_en": "ITA Airways",
+      "name_ja": "ITAエアウェイズ",
+      "note": ""
+    },
+    {
+      "code": "JAC",
+      "callsign": "Commuter",
+      "name_en": "Japan air commuter",
+      "name_ja": "日本エアコミューター",
+      "note": ""
+    },
+    {
+      "code": "JAL",
+      "callsign": "Japanair",
+      "name_en": "Japan airlines",
+      "name_ja": "日本航空",
+      "note": ""
+    },
+    {
+      "code": "JAR",
+      "callsign": "J air",
+      "name_en": "J Air",
+      "name_ja": "ジェイエア",
+      "note": ""
+    },
+    {
+      "code": "JJA",
+      "callsign": "Jeju Air",
+      "name_en": "Jeju Air",
+      "name_ja": "チェジュ航空",
+      "note": "韓国"
+    },
+    {
+      "code": "JJP",
+      "callsign": "Orange liner",
+      "name_en": "Jetstar Japan",
+      "name_ja": "ジェットスタージャパン",
+      "note": ""
+    },
+    {
+      "code": "JNA",
+      "callsign": "Jin Air",
+      "name_en": "Jin Air",
+      "name_ja": "ジンエアー",
+      "note": "韓国"
+    },
+    {
+      "code": "JST",
+      "callsign": "Jetstar",
+      "name_en": "Jetstar Airways",
+      "name_ja": "ジェットスター航空",
+      "note": "オーストラリア"
+    },
+    {
+      "code": "JTA",
+      "callsign": "Jai ocean",
+      "name_en": "Japan transocean air",
+      "name_ja": "日本トランスオーシャン航空",
+      "note": ""
+    },
+    {
+      "code": "KAL",
+      "callsign": "Koreanair",
+      "name_en": "Korean Air",
+      "name_ja": "大韓航空",
+      "note": "韓国"
+    },
+    {
+      "code": "KLM",
+      "callsign": "KLM",
+      "name_en": "KLM Royal Dutch Airlines",
+      "name_ja": "KLMオランダ航空",
+      "note": "オランダ"
+    },
+    {
+      "code": "KZR",
+      "callsign": "Astanaline",
+      "name_en": "Air Astana",
+      "name_ja": "エアアスタナ",
+      "note": "カザフスタン"
+    },
+    {
+      "code": "LOT",
+      "callsign": "Lot",
+      "name_en": "LOT - Polish Airlines",
+      "name_ja": "LOTポーランド航空",
+      "note": "ポーランド"
+    },
+    {
+      "code": "MAS",
+      "callsign": "Malaysian",
+      "name_en": "Malaysia Airlines",
+      "name_ja": "マレーシア航空",
+      "note": "マレーシア"
+    },
+    {
+      "code": "MDA",
+      "callsign": "Mandarin",
+      "name_en": "Mandarin Airlines",
+      "name_ja": "華信航空",
+      "note": "台湾"
+    },
+    {
+      "code": "MGL",
+      "callsign": "Mongol Air",
+      "name_en": "MIAT - Mongolian Airlines",
+      "name_ja": "モンゴル国営航空",
+      "note": "モンゴル"
+    },
+    {
+      "code": "MML",
+      "callsign": "Trans Mongolia",
+      "name_en": "Hunnu Air",
+      "name_ja": "フンヌエア",
+      "note": "モンゴル"
+    },
+    {
+      "code": "MSR",
+      "callsign": "Egyptair",
+      "name_en": "Egyptair",
+      "name_ja": "エジプト航空",
+      "note": ""
+    },
+    {
+      "code": "NCA",
+      "callsign": "Nippon cargo",
+      "name_en": "Nippon cargo airlines",
+      "name_ja": "日本貨物航空",
+      "note": ""
+    },
+    {
+      "code": "NTH",
+      "callsign": "North air",
+      "name_en": "Hokkaido air system",
+      "name_ja": "北海道エアシステム",
+      "note": ""
+    },
+    {
+      "code": "ORC",
+      "callsign": "Oriental bridge",
+      "name_en": "Oriental air bridge",
+      "name_ja": "オリエンタルエアブリッジ",
+      "note": ""
+    },
+    {
+      "code": "PAC",
+      "callsign": "Polar",
+      "name_en": "Polar Air Cargo",
+      "name_ja": "ポーラーエアカーゴ",
+      "note": "アメリカ"
+    },
+    {
+      "code": "PAL",
+      "callsign": "Philippine",
+      "name_en": "Philippine Airlines",
+      "name_ja": "フィリピン航空",
+      "note": ""
+    },
+    {
+      "code": "PIA",
+      "callsign": "Pakistan",
+      "name_en": "Pakistan International Airlines",
+      "name_ja": "パキスタン国際航空",
+      "note": ""
+    },
+    {
+      "code": "PTA",
+      "callsign": "Parata Air",
+      "name_en": "Parata Air",
+      "name_ja": "パラタ航空",
+      "note": "韓国"
+    },
+    {
+      "code": "QDA",
+      "callsign": "Sky Legend",
+      "name_en": "Qingdao Airlines",
+      "name_ja": "青島航空（ちんたお）",
+      "note": "中国"
+    },
+    {
+      "code": "QFA",
+      "callsign": "Qantas",
+      "name_en": "Qantas Airways",
+      "name_ja": "カンタス航空",
+      "note": "オーストラリア"
+    },
+    {
+      "code": "QTR",
+      "callsign": "Qatari",
+      "name_en": "Qatar Airways",
+      "name_ja": "カタール航空",
+      "note": ""
+    },
+    {
+      "code": "RAC",
+      "callsign": "Ryukyu air",
+      "name_en": "Ryukyu air commuter",
+      "name_ja": "琉球エアーコミューター",
+      "note": ""
+    },
+    {
+      "code": "RBA",
+      "callsign": "Brunei",
+      "name_en": "Royal Brunei Airlines",
+      "name_ja": "ロイヤルブルネイ航空",
+      "note": "ブルネイ"
+    },
+    {
+      "code": "RNA",
+      "callsign": "Royal Nepal",
+      "name_en": "Nepal Airlines",
+      "name_ja": "ネパール航空",
+      "note": "ネパール"
+    },
+    {
+      "code": "SAS",
+      "callsign": "Scandinavian",
+      "name_en": "SAS",
+      "name_ja": "スカンジナビア航空",
+      "note": "スウェーデン・デンマーク・ノルウェー"
+    },
+    {
+      "code": "SBI",
+      "callsign": "Siberian airlines",
+      "name_en": "S7 airlines",
+      "name_ja": "シベリア航空",
+      "note": "ロシア"
+    },
+    {
+      "code": "SFJ",
+      "callsign": "Star flyer",
+      "name_en": "Star Flyer",
+      "name_ja": "スターフライヤー",
+      "note": ""
+    },
+    {
+      "code": "SHU",
+      "callsign": "Aurora",
+      "name_en": "Aurora airlines",
+      "name_ja": "オーロラ航空",
+      "note": "ロシア"
+    },
+    {
+      "code": "SIA",
+      "callsign": "Singapore",
+      "name_en": "Singapore Airlines",
+      "name_ja": "シンガポール航空",
+      "note": ""
+    },
+    {
+      "code": "SJX",
+      "callsign": "Starwalker",
+      "name_en": "Starlux Airlines",
+      "name_ja": "スターラックス航空",
+      "note": "台湾"
+    },
+    {
+      "code": "SNJ",
+      "callsign": "New sky",
+      "name_en": "Solaseed air",
+      "name_ja": "ソラシドエア",
+      "note": ""
+    },
+    {
+      "code": "SVA",
+      "callsign": "Saudia",
+      "name_en": "Saudi Arabian Airlines",
+      "name_ja": "サウディア",
+      "note": "サウジアラビア"
+    },
+    {
+      "code": "SWR",
+      "callsign": "Swiss",
+      "name_en": "Swiss",
+      "name_ja": "スイスインターナショナルエアラインズ",
+      "note": "スイス"
+    },
+    {
+      "code": "TAX",
+      "callsign": "Express Wing",
+      "name_en": "Thai AirAsia X",
+      "name_ja": "タイエアアジアX",
+      "note": "タイ"
+    },
+    {
+      "code": "TGW",
+      "callsign": "Scooter",
+      "name_en": "Scoot",
+      "name_ja": "スクート",
+      "note": "シンガポール"
+    },
+    {
+      "code": "THA",
+      "callsign": "Thai",
+      "name_en": "Thai Airways International",
+      "name_ja": "タイ国際航空",
+      "note": ""
+    },
+    {
+      "code": "THT",
+      "callsign": "Tahiti Airlines",
+      "name_en": "Air Tahiti Nui",
+      "name_ja": "エアタヒチヌイ",
+      "note": "フランス領ポリネシア"
+    },
+    {
+      "code": "THY",
+      "callsign": "Turkish",
+      "name_en": "Turkish Airlines",
+      "name_ja": "ターキッシュエアラインズ",
+      "note": "トルコ"
+    },
+    {
+      "code": "TLM",
+      "callsign": "Mentari",
+      "name_en": "Thai Lion",
+      "name_ja": "タイライオンエア",
+      "note": "タイ"
+    },
+    {
+      "code": "TOK",
+      "callsign": "Toki air",
+      "name_en": "Toki air",
+      "name_ja": "トキエア",
+      "note": ""
+    },
+    {
+      "code": "TTW",
+      "callsign": "Smart Cat",
+      "name_en": "Tigerair Taiwan",
+      "name_ja": "タイガーエア台湾",
+      "note": ""
+    },
+    {
+      "code": "TVJ",
+      "callsign": "Thaiviet Jet",
+      "name_en": "Thai Vietjet Air",
+      "name_ja": "タイベトジェットエア",
+      "note": "タイ"
+    },
+    {
+      "code": "TWB",
+      "callsign": "Sonorous",
+      "name_en": "Trinity Airway",
+      "name_ja": "トリニティ航空",
+      "note": "韓国"
+    },
+    {
+      "code": "TZP",
+      "callsign": "Zippy",
+      "name_en": "ZipAir Tokyo",
+      "name_ja": "Zipair Tokyo",
+      "note": ""
+    },
+    {
+      "code": "UAE",
+      "callsign": "Emirates",
+      "name_en": "Emirates",
+      "name_ja": "エミレーツ航空",
+      "note": "UAE"
+    },
+    {
+      "code": "UAL",
+      "callsign": "United",
+      "name_en": "United Airlines",
+      "name_ja": "ユナイテッド航空",
+      "note": ""
+    },
+    {
+      "code": "UPS",
+      "callsign": "UPS",
+      "name_en": "UPS",
+      "name_ja": "UPS航空",
+      "note": "アメリカ"
+    },
+    {
+      "code": "UZB",
+      "callsign": "Uzbek",
+      "name_en": "Uzbekistan Airways",
+      "name_ja": "ウズベキスタン航空",
+      "note": ""
+    },
+    {
+      "code": "VJC",
+      "callsign": "Vietjetair",
+      "name_en": "Vietjetair",
+      "name_ja": "ベトジェットエア",
+      "note": "ベトナム"
+    },
+    {
+      "code": "VJT",
+      "callsign": "Vista jet",
+      "name_en": "Vistajet",
+      "name_ja": "ビスタジェット",
+      "note": "マルタ"
+    },
+    {
+      "code": "VOZ",
+      "callsign": "Velosity",
+      "name_en": "Virgin Australia",
+      "name_ja": "ヴァージン・オーストラリア",
+      "note": ""
+    },
+    {
+      "code": "WGN",
+      "callsign": "Western Global",
+      "name_en": "Western Global Airlines",
+      "name_ja": "",
+      "note": "アメリカ"
+    },
+    {
+      "code": "WIN",
+      "callsign": "Teme Airlines",
+      "name_en": "Awesome Cargo",
+      "name_ja": "オーサムカーゴ",
+      "note": "メキシコ"
+    },
+    {
+      "code": "WJA",
+      "callsign": "Westjet",
+      "name_en": "Westjet",
+      "name_ja": "ウエストジェット航空",
+      "note": "カナダ"
+    },
+    {
+      "code": "XAX",
+      "callsign": "Xanadu",
+      "name_en": "AirAsia X",
+      "name_ja": "エアアジアX",
+      "note": "マレーシア"
+    }
   ]
 }
